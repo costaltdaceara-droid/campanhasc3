@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro PIX - Campanha</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #ffffff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 420px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        border: 1px solid #e5e5e5;
+        text-align: center;
+    }
+
+    .logo img {
+        max-width: 180px;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #111;
+        font-size: 20px;
+    }
+
+    label {
+        font-size: 13px;
+        color: #555;
+        margin-top: 12px;
+        display: block;
+        text-align: left;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        background: #f9f9f9;
+        transition: 0.2s;
+    }
+
+    input:focus, select:focus {
+        outline: none;
+        border-color: #444;
+        background: #fff;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        background: #111;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #333;
+    }
+
+    .success {
+        text-align: center;
+        color: #111;
+        margin-top: 15px;
+        display: none;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <img src="https://i.postimg.cc/xCnS0qwD/LOGO-C3-SEM-FUNDO.png" alt="Logo">
+    </div>
+
+    <h2>Cadastro de PIX - Campanha</h2>
+
+    <form id="formPix">
+
+        <label>Nome da Pessoa</label>
+        <input type="text" name="nome" required>
+
+        <label>Chave PIX</label>
+        <input type="text" name="pix" required>
+
+        <label>Tipo de PIX</label>
+        <select name="tipo_pix" required>
+            <option value="">Selecione</option>
+            <option value="Email">Email</option>
+            <option value="Telefone">Telefone</option>
+            <option value="CPF/CNPJ">CPF/CNPJ</option>
+            <option value="Aleatória">Chave Aleatória</option>
+        </select>
+
+        <label>Cargo</label>
+        <select name="cargo" required>
+            <option value="">Selecione</option>
+            <option value="Gerente">Gerente</option>
+            <option value="Vendedor">Vendedor</option>
+        </select>
+
+        <label>Empresa</label>
+        <input type="text" name="empresa" required>
+
+        <label>Número da Loja</label>
+        <input type="text" name="loja" placeholder="Ex: Filial 04" required>
+
+        <button type="submit">Enviar Cadastro</button>
+
+    </form>
+
+    <div class="success" id="msgSucesso">
+        Cadastro enviado com sucesso!
+    </div>
+
+</div>
+
+<script>
+document.getElementById("formPix").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    fetch("https://script.google.com/macros/s/AKfycbwG_xOIEWxBal5qqhLFWCG9rH4zoOI9zhiwHTEezs6WIBU9rJKBQeg_JRCCUgk3bVWw/exec", {
+        method: "POST",
+        body: formData,
+        mode: "no-cors"
+    })
+    .then(() => {
+        document.getElementById("msgSucesso").style.display = "block";
+        document.getElementById("formPix").reset();
+    })
+    .catch(() => {
+        alert("Erro ao enviar.");
+    });
+});
+</script>
+
+</body>
+</html>
